@@ -19,11 +19,14 @@ concurrency:
 permissions:
   actions: read
   contents: read
-  issues: write
-  pull-requests: write
 
 jobs:
   issue-first:
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
     name: Issue-first governance
     runs-on: ubuntu-24.04
     timeout-minutes: 10

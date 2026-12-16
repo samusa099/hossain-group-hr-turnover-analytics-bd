@@ -10,13 +10,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  security-events: write
   packages: read
   actions: read
   contents: read
 
 jobs:
   analyze:
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
     name: Analyze Python
     runs-on: ubuntu-latest
     timeout-minutes: 20
