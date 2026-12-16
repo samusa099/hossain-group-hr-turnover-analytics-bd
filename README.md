@@ -41,6 +41,8 @@
   <a href="SECURITY.md">Security</a>
 </p>
 
+> **Built by Musa (Senior HR Associate, YSSE).** I built the 762-record synthetic workforce dataset, validated the headcount, hire, exit and turnover calculations in Python, and built the Excel, Power BI and Looker Studio views. Result: 20.74% annualized turnover across Jan 2025 to Jun 2026.
+
 ---
 
 ## ✨ Executive overview
