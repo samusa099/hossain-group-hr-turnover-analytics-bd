@@ -79,8 +79,11 @@ jobs:
                 labels: 'bot:proposal',
                 per_page: 100,
               });
+              const proposalTitle = `[Bot Proposal] ${pr.title}`;
               let issue = list.find(
-                (item) => !item.pull_request && (item.body || '').includes(marker),
+                (item) =>
+                  !item.pull_request &&
+                  ((item.body || '').includes(marker) || item.title === proposalTitle),
               );
 
               if (!issue) {
@@ -88,11 +91,18 @@ jobs:
                   await github.rest.issues.create({
                     owner,
                     repo,
-                    title: `[Bot Proposal] ${pr.title}`,
+                    title: proposalTitle,
                     labels: ['bot:proposal', 'status:triage', 'issue-first'],
                     body: `${marker}\nBot PR #${pr.number} was converted to an issue.\n\nOriginal PR: ${pr.html_url}\n\n- [ ] Validate the problem\n- [ ] Define acceptance criteria\n- [ ] Add \`approved-for-fix\`\n- [ ] Implement after approval`,
                   })
                 ).data;
+              } else if (!(issue.body || '').includes(marker)) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  body: `${marker}\nBot PR #${pr.number} proposes the same change and was linked here.\n\nOriginal PR: ${pr.html_url}`,
+                });
               }
 
               await github.rest.issues.createComment({

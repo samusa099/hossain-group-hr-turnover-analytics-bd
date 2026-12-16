@@ -1,2 +1,4 @@
 pandas==3.0.5
 matplotlib==3.11.1
+# contourpy 1.4+ requires Python 3.12; CI also runs on 3.11
+contourpy<1.4; python_version < "3.12"

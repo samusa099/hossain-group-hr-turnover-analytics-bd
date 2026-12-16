@@ -6,6 +6,11 @@ The project follows a simple portfolio-release convention based on meaningful im
 
 ## [Unreleased]
 
+### Fixed
+
+- Dependency installs on Python 3.11: cap `contourpy` below 1.4 there, since 1.4 needs Python 3.12 (unblocks the matplotlib 3.11.2 update).
+- Issue First automation no longer opens a duplicate `[Bot Proposal]` issue when an open one with the same title already exists.
+
 ### Planned
 
 - Voluntary versus involuntary turnover analysis
