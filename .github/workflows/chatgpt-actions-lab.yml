@@ -7,11 +7,13 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  issues: write
 
 jobs:
   chatgpt:
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
     uses: samusa099/Bangladesh-MPO-School-College-Salary-Tax-Toolkit/.github/workflows/chatgpt-actions-lab.yml@a8b2c63c3c334333f9003f38f01565c7678edac9
     with:
       test_subject: Review this pull request for correctness, security, workflow safety, and maintainability.
